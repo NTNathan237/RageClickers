@@ -1,0 +1,16 @@
+{
+  "name": "rageclick",
+  "version": "1.0.0",
+  "description": "Anonymous emotional venting platform",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "nodemon server/index.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2",
+    "nodemon": "^3.1.14",
+    "pg": "^8.22.0",
+    "socket.io": "^4.6.0"
+  }
+}

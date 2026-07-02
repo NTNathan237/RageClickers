@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RageClick Admin</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Login Screen -->
+  <div id="login-screen">
+    <h1>RAGECLICK ADMIN</h1>
+    <input type="password" id="pwd-input" placeholder="Password">
+    <button id="login-btn">ENTER</button>
+    <div id="login-error"></div>
+  </div>
+
+  <!-- Dashboard -->
+  <div id="dashboard" class="hidden">
+    <header>
+      <h1>RAGECLICK ADMIN</h1>
+      <button id="logout-btn">LOGOUT</button>
+    </header>
+
+    <section id="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">TOTAL CLICKS</div>
+        <div class="stat-value" id="stat-total-clicks">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">TOTAL CONFESSIONS</div>
+        <div class="stat-value" id="stat-total-confessions">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">FLAGGED</div>
+        <div class="stat-value" id="stat-flagged">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">CLICKS TODAY</div>
+        <div class="stat-value" id="stat-today-clicks">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">CONFESSIONS TODAY</div>
+        <div class="stat-value" id="stat-today-confessions">0</div>
+      </div>
+    </section>
+
+    <section id="chart-section">
+      <canvas id="chart" width="600" height="180"></canvas>
+    </section>
+
+    <section id="confessions-section">
+      <div class="filter-buttons">
+        <button class="filter-btn active" data-flagged="all">TOUTES</button>
+        <button class="filter-btn" data-flagged="1">FLAGGÉES</button>
+      </div>
+      <div id="table-container">
+        <table id="conf-table">
+          <thead>
+            <tr>
+              <th>CONFESSION</th>
+              <th>DATE</th>
+              <th>FLAG</th>
+              <th>DELETE</th>
+            </tr>
+          </thead>
+          <tbody id="conf-table-body">
+          </tbody>
+        </table>
+      </div>
+      <div id="pagination">
+        <button id="prev-btn">PRÉCÉDENT</button>
+        <span id="page-info">Page 1/1</span>
+        <button id="next-btn">SUIVANT</button>
+      </div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

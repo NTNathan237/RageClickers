@@ -1,0 +1,335 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: #0d1117;
+  color: #e6edf3;
+  font-family: 'Share Tech Mono', 'Courier New', monospace;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  overflow: hidden;
+  position: relative;
+}
+
+@keyframes page-shake {
+  0%,100% { transform: translate(0,0) rotate(0deg); }
+  20% { transform: translate(-3px, 2px) rotate(-0.3deg); }
+  40% { transform: translate(3px,-2px) rotate(0.3deg); }
+  60% { transform: translate(-2px, 3px) rotate(-0.2deg); }
+  80% { transform: translate(2px,-1px) rotate(0.2deg); }
+}
+.page-shaking { animation: page-shake 0.35s ease; }
+
+/* ── Titre ── */
+h1 {
+  font-size: 1rem;
+  letter-spacing: 8px;
+  text-transform: uppercase;
+  color: #7c6af7;
+  opacity: 0.8;
+}
+
+/* ── Compteur global ── */
+#global-count {
+  font-size: 0.72rem;
+  letter-spacing: 2px;
+  color: #58a6ff;
+  transition: transform 0.1s;
+}
+#global-count.bump { transform: scale(1.15); }
+
+/* ── Streak ── */
+#streak {
+  font-size: 0.9rem;
+  letter-spacing: 3px;
+  color: #f778ba;
+  min-height: 22px;
+  text-align: center;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+#streak.visible { opacity: 1; }
+
+/* ── Bulle réplique ── */
+#reply-bubble {
+  min-height: 24px;
+  font-size: 0.82rem;
+  color: #8b949e;
+  letter-spacing: 0.5px;
+  text-align: center;
+  max-width: 280px;
+  padding: 6px 14px;
+  border-left: 2px solid #7c6af7;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+#reply-bubble.visible { opacity: 1; }
+
+/* ── Scène ── */
+#scene {
+  position: relative;
+  width: 210px;
+  height: 210px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  user-select: none;
+}
+
+/* Anneaux */
+.ring {
+  position: absolute;
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  border: 1.5px solid #7c6af7;
+  opacity: 0;
+  pointer-events: none;
+}
+@keyframes ring-out {
+  0%   { transform: scale(0.9); opacity: 0.6; }
+  100% { transform: scale(1.8); opacity: 0; }
+}
+.ring-fire { animation: ring-out 0.55s ease-out forwards; }
+
+/* Particules */
+.particle {
+  position: absolute;
+  font-size: 1rem;
+  pointer-events: none;
+  animation: fly 0.7s ease-out forwards;
+}
+@keyframes fly {
+  0%   { transform: translate(0,0) scale(1); opacity: 1; }
+  100% { transform: translate(var(--dx),var(--dy)) scale(0.2); opacity: 0; }
+}
+
+/* Glitch wrapper */
+#mascotte-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+@keyframes glitch {
+  0%   { transform: translate(0,0); filter: none; }
+  20%  { transform: translate(-3px,1px); filter: hue-rotate(40deg) brightness(1.2); }
+  40%  { transform: translate(3px,-1px); filter: hue-rotate(140deg) brightness(0.95); }
+  60%  { transform: translate(-2px,2px); filter: hue-rotate(220deg); }
+  80%  { transform: translate(2px,-1px); filter: hue-rotate(320deg) brightness(1.1); }
+  100% { transform: translate(0,0); filter: none; }
+}
+.do-glitch { animation: glitch 0.4s steps(2,end); }
+
+/* ── Barre rage ── */
+#rage-bar-wrap {
+  width: 180px;
+  height: 3px;
+  background: #161b22;
+  border-radius: 2px;
+  overflow: hidden;
+}
+#rage-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #7c6af7, #f778ba);
+  border-radius: 2px;
+  transition: width 0.25s ease;
+}
+
+/* ── Compteur local ── */
+#click-count {
+  font-size: 0.65rem;
+  color: #30363d;
+  letter-spacing: 4px;
+}
+
+/* ── Hint ── */
+#hint {
+  font-size: 1rem;
+  color: #30363d;
+  letter-spacing: 2px;
+  animation: blink 2s infinite;
+}
+@keyframes blink {
+  0%,100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
+
+/* ── Feed confessions ── */
+#feed {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 10px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  pointer-events: none;
+}
+.feed-item {
+  font-size: 0.80rem;
+  color: #30363d;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+  animation: feed-in 0.4s ease forwards;
+}
+@keyframes feed-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.feed-dot { color: #7c6af7; margin-right: 6px; }
+.feed-time { color: #21262d; margin-left: 8px; }
+
+/* ── Formulaire confession ── */
+.confession-form {
+  width: 100%;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  padding: 20px;
+  background: #161b22;
+  border-radius: 8px;
+  border: 1px solid #30363d;
+}
+
+.confession-form.hidden {
+  display: none;
+}
+
+#confession-text {
+  width: 100%;
+  min-height: 120px;
+  background-color: #0d1117;
+  border: 1px solid #30363d;
+  border-radius: 6px;
+  color: #e6edf3;
+  font-family: 'Share Tech Mono', 'Courier New', monospace;
+  font-size: 14px;
+  padding: 12px;
+  resize: vertical;
+}
+
+#confession-text:focus {
+  outline: none;
+  border-color: #7c6af7;
+}
+
+#submit-confession {
+  background-color: #7c6af7;
+  color: #e6edf3;
+  border: none;
+  border-radius: 6px;
+  padding: 10px 20px;
+  font-family: 'Share Tech Mono', 'Courier New', monospace;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+#submit-confession:hover {
+  background-color: #f778ba;
+}
+
+.moderation-message {
+  font-size: 12px;
+  color: #f778ba;
+  text-align: center;
+  min-height: 20px;
+}
+
+/* ── Feed principal confessions ── */
+.confessions-feed {
+  width: 100%;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 20px;
+  padding: 0 20px;
+}
+
+.confession {
+  background-color: #161b22;
+  border-radius: 6px;
+  padding: 12px;
+  border-left: 2px solid #7c6af7;
+}
+
+.confession-content {
+  font-size: 13px;
+  line-height: 1.4;
+  word-wrap: break-word;
+  color: #e6edf3;
+}
+
+.confession-time {
+  font-size: 11px;
+  color: #8b949e;
+  margin-top: 8px;
+}
+
+@media (max-width: 600px) {
+  #scene {
+    width: 180px;
+    height: 180px;
+  }
+  
+  #mascotte {
+    width: 110px;
+    height: 110px;
+  }
+  
+  .confession-form,
+  .confessions-feed {
+    max-width: 100%;
+    padding: 15px;
+  }
+}
+
+/* ── Toast notifications ── */
+#toast-container {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 999;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.toast {
+  background: #161b22;
+  border: 1px solid #7c6af7;
+  color: #e6edf3;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.75rem;
+  padding: 10px 16px;
+  border-radius: 6px;
+  letter-spacing: 1px;
+  animation: toast-in 0.3s ease forwards;
+}
+
+.toast.removing {
+  animation: toast-out 0.3s ease forwards;
+}
+
+@keyframes toast-in {
+  from { transform: translateX(110%); opacity: 0; }
+  to   { transform: translateX(0);    opacity: 1; }
+}
+
+@keyframes toast-out {
+  from { opacity: 1; transform: translateX(0); }
+  to   { opacity: 0; transform: translateX(110%); }
+}

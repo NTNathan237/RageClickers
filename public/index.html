@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RageClick</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <script src="/socket.io/socket.io.js"></script>
+</head>
+<body>
+  <h1>RAGE<span style="color:#f778ba">CLICK</span></h1>
+  <div id="global-count">⚡ 0 rages worldwide</div>
+  <div id="streak"></div>
+  <div id="reply-bubble"></div>
+
+  <div id="scene">
+    <div class="ring" id="ring1"></div>
+    <div class="ring" id="ring2"></div>
+    <div id="mascotte-wrapper">
+      <svg id="mascotte" width="130" height="130" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="50,8 82,26 82,62 50,80 18,62 18,26"
+          fill="none" stroke="#7c6af7" stroke-width="1" opacity="0.12" transform="translate(3,1)"/>
+        <polygon points="50,8 82,26 82,62 50,80 18,62 18,26"
+          fill="none" stroke="#f778ba" stroke-width="1" opacity="0.12" transform="translate(-3,-1)"/>
+        <polygon points="50,8 82,26 82,62 50,80 18,62 18,26"
+          fill="#161b22" stroke="#7c6af7" stroke-width="1.6"/>
+        <clipPath id="hclip">
+          <polygon points="50,8 82,26 82,62 50,80 18,62 18,26"/>
+        </clipPath>
+        <g clip-path="url(#hclip)" opacity="0.04">
+          <line x1="18" y1="30" x2="82" y2="30" stroke="#7c6af7" stroke-width="1.5"/>
+          <line x1="18" y1="38" x2="82" y2="38" stroke="#7c6af7" stroke-width="1.5"/>
+          <line x1="18" y1="46" x2="82" y2="46" stroke="#7c6af7" stroke-width="1.5"/>
+          <line x1="18" y1="54" x2="82" y2="54" stroke="#7c6af7" stroke-width="1.5"/>
+          <line x1="18" y1="62" x2="82" y2="62" stroke="#7c6af7" stroke-width="1.5"/>
+        </g>
+        <rect id="eye-l" x="28" y="37" width="17" height="5" rx="2.5" fill="#161b22" stroke="#7c6af7" stroke-width="1"/>
+        <rect id="glow-l" x="30" y="38.5" width="13" height="2" rx="1" fill="#7c6af7" opacity="0.7"/>
+        <rect id="eye-r" x="55" y="37" width="17" height="5" rx="2.5" fill="#161b22" stroke="#7c6af7" stroke-width="1"/>
+        <rect id="glow-r" x="57" y="38.5" width="13" height="2" rx="1" fill="#7c6af7" opacity="0.7"/>
+        <path id="mouth" d="M36,60 Q50,60 64,60"
+          stroke="#7c6af7" stroke-width="1.5" fill="none" stroke-linecap="round" opacity="0.8"/>
+        <text x="22" y="74" fill="#7c6af7" font-size="4" opacity="0.2" font-family="monospace">0xFF</text>
+        <text x="57" y="74" fill="#f778ba" font-size="4" opacity="0.18" font-family="monospace">ERR</text>
+        <line x1="24" y1="21" x2="28" y2="25" stroke="#7c6af7" stroke-width="0.8" opacity="0.3" stroke-linecap="round"/>
+        <line x1="28" y1="21" x2="24" y2="25" stroke="#7c6af7" stroke-width="0.8" opacity="0.3" stroke-linecap="round"/>
+        <line x1="72" y1="21" x2="76" y2="25" stroke="#f778ba" stroke-width="0.8" opacity="0.3" stroke-linecap="round"/>
+        <line x1="76" y1="21" x2="72" y2="25" stroke="#f778ba" stroke-width="0.8" opacity="0.3" stroke-linecap="round"/>
+      </svg>
+    </div>
+  </div>
+
+  <div id="rage-bar-wrap"><div id="rage-bar"></div></div>
+  <div id="click-count">0 RAGES</div>
+  <div id="hint">[ Tap to rage ]</div>
+
+  <div id="confession-form" class="confession-form hidden">
+    <textarea id="confession-text" placeholder="What's on your mind?"></textarea>
+    <button id="submit-confession">Confess 🗿</button>
+    <div id="moderation-message" class="moderation-message"></div>
+  </div>
+
+  <div id="feed"></div>
+  <div id="confessions-feed" class="confessions-feed"></div>
+
+  <div id="toast-container"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
